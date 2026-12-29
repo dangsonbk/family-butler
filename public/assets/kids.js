@@ -6,6 +6,10 @@ const api = async (url, options = {}) => {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
+  if (res.status === 401) {
+    window.location.href = "/login.html";
+    return {};
+  }
   return res.json();
 };
 
@@ -93,7 +97,12 @@ document.getElementById("kid-todo-form").addEventListener("submit", async (e) =>
     }),
   });
   e.target.reset();
-  loadKidsState();
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
 });
 
 document.getElementById("kid-schedule-form").addEventListener("submit", async (e) => {
@@ -109,7 +118,12 @@ document.getElementById("kid-schedule-form").addEventListener("submit", async (e
     }),
   });
   e.target.reset();
-  loadKidsState();
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
 });
 
 document.getElementById("kid-routine-form").addEventListener("submit", async (e) => {
@@ -123,7 +137,12 @@ document.getElementById("kid-routine-form").addEventListener("submit", async (e)
     }),
   });
   e.target.reset();
-  loadKidsState();
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
 });
 
 document.getElementById("kid-note-form").addEventListener("submit", async (e) => {
@@ -136,7 +155,12 @@ document.getElementById("kid-note-form").addEventListener("submit", async (e) =>
     }),
   });
   e.target.reset();
-  loadKidsState();
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
 });
 
 document.body.addEventListener("click", async (e) => {
@@ -153,20 +177,50 @@ document.body.addEventListener("click", async (e) => {
       method: "PUT",
       body: JSON.stringify({ completed_dates: Array.from(dates) }),
     });
-    loadKidsState();
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
   } else if (t.dataset.delTodo) {
     await api(`/api/v1/kids/todos/${t.dataset.delTodo}`, { method: "DELETE" });
-    loadKidsState();
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
   } else if (t.dataset.delSched) {
     await api(`/api/v1/kids/schedule/${t.dataset.delSched}`, { method: "DELETE" });
-    loadKidsState();
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
   } else if (t.dataset.delRoutine) {
     await api(`/api/v1/kids/routine/${t.dataset.delRoutine}`, { method: "DELETE" });
-    loadKidsState();
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
   } else if (t.dataset.delNote) {
     await api(`/api/v1/kids/notes/${t.dataset.delNote}`, { method: "DELETE" });
-    loadKidsState();
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
+loadKidsState();
   }
+});
+
+document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
 });
 
 loadKidsState();

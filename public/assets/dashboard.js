@@ -5,6 +5,10 @@ const api = async (url, options = {}) => {
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
   });
+  if (res.status === 401 && !url.includes("/api/v1/embedded/")) {
+    window.location.href = "/login.html";
+    return {};
+  }
   return res.json();
 };
 
@@ -145,11 +149,11 @@ function renderUsers() {
       <div class="item-left">
         <span style="font-size:20px">${esc(u.avatar)}</span>
         <div>
-          <div class="item-title">${esc(u.name)}</div>
-          <div class="item-meta">Nhóm: <span class="badge">${esc(u.group_role)}</span></div>
+          <div class="item-title">${esc(u.name)} <span class="mono item-meta">@${esc(u.username || "—")}</span></div>
+          <div class="item-meta">Nhóm: <span class="badge">${esc(u.group_role)}</span> · <span class="mono">${u.points} điểm</span></div>
         </div>
       </div>
-      <span class="mono item-meta">${u.points} điểm</span>
+      <button class="btn btn-sm" data-set-pw="${u.id}" data-user-name="${esc(u.name)}">Đặt mật khẩu</button>
     </div>
   `).join("");
 }
@@ -241,9 +245,22 @@ document.getElementById("btn-test-embedded").addEventListener("click", async () 
   document.getElementById("embedded-preview").textContent = JSON.stringify(data, null, 2);
 });
 
+document.getElementById("btn-logout").addEventListener("click", async () => {
+  await api("/api/v1/auth/logout", { method: "POST" });
+  window.location.href = "/login.html";
+});
+
 document.body.addEventListener("click", async (e) => {
   const t = e.target;
-  if (t.dataset.toggleTask) {
+  if (t.dataset.setPw) {
+    const pw = window.prompt(`Nhập mật khẩu mới (tối thiểu 6 ký tự) cho ${t.dataset.userName}:`);
+    if (!pw || pw.length < 6) return;
+    await api("/api/v1/auth/set-password", {
+      method: "POST",
+      body: JSON.stringify({ user_id: Number(t.dataset.setPw), password: pw }),
+    });
+    alert("Đã cập nhật mật khẩu.");
+  } else if (t.dataset.toggleTask) {
     await api(`/api/v1/tasks/${t.dataset.toggleTask}`, {
       method: "PATCH",
       body: JSON.stringify({ status: t.dataset.next }),

@@ -14,6 +14,9 @@ export default defineConfig({
       DB: bindings.d1({ name: "family-butler-db" }),
       KV: bindings.kv(),
       AI: bindings.ai(),
+      AUTH_SECRET: bindings.secret(),
+      INITIAL_PIN: bindings.secret(),
+      EMBEDDED_API_KEY: bindings.secret(),
     },
     triggers: [
       triggers.scheduled({ schedule: "*/15 * * * *" }),

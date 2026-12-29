@@ -4,6 +4,8 @@ export interface Env {
   KV: KVNamespace;
   AI?: Ai;
   EMBEDDED_API_KEY?: string;
+  AUTH_SECRET?: string;
+  INITIAL_PIN?: string;
 }
 
 export type GroupRole = "parent" | "child" | "elder" | "guest";
@@ -16,6 +18,14 @@ export interface FamilyUser {
   avatar: string;
   points: number;
   created_at: string;
+}
+
+export interface SessionPayload {
+  uid: number;
+  name: string;
+  role: GroupRole;
+  avatar: string;
+  exp: number;
 }
 
 export interface ModuleConfigRow {

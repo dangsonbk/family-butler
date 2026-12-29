@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — Family Butler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/app.css">
+  <style>
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+    .setup-banner {
+      background: var(--primary-tint);
+      border: 1px solid rgba(31, 94, 75, 0.25);
+      color: var(--primary);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      margin-bottom: 16px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="brand" style="margin-bottom:6px">
+        <div class="brand-mark">FB</div>
+        <span>Family Butler</span>
+      </div>
+      <p id="login-subtitle" class="item-meta" style="margin:0 0 18px">Đăng nhập tài khoản gia đình để tiếp tục.</p>
+
+      <div id="setup-banner" class="setup-banner">
+        Chưa có tài khoản quản trị. Hãy tạo username &amp; mật khẩu đầu tiên cho gia đình.
+      </div>
+
+      <form id="auth-form">
+        <div class="field" id="name-field" style="display:none">
+          <label for="name-input">Tên hiển thị</label>
+          <input type="text" id="name-input" placeholder="Ví dụ: Bố" value="Bố">
+        </div>
+        <div class="field">
+          <label for="username-input">Tên đăng nhập</label>
+          <input type="text" id="username-input" placeholder="vd: bo, me, hannah" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password-input">Mật khẩu</label>
+          <input type="password" id="password-input" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" id="submit-btn" class="btn btn-primary" style="width:100%;padding:10px">Đăng nhập</button>
+      </form>
+
+      <div id="login-error" class="error-msg"></div>
+    </div>
+  </div>
+  <script type="module" src="/assets/login.js"></script>
+</body>
+</html>
