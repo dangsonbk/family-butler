@@ -1,0 +1,25 @@
+{
+  "name": "family-butler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "db:migrate:local": "cf d1 migrations apply <DATABASE_UUID> --local",
+    "db:migrate:remote": "cf d1 migrations apply <DATABASE_UUID>",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "hono": "^4.7.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@cloudflare/workers-types": "latest",
+    "cf": "^1.4.0",
+    "typescript": "^5.7.0",
+    "vite": "^7.0.0"
+  }
+}

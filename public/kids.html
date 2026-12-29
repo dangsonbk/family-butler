@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góc của Hannah — Lịch học & Thói quen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" id="kid-avatar">🦄</div>
+        <span>Góc của <span id="kid-name">Hannah</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Bảng điều khiển</a>
+        <a href="/kids.html" class="nav-link active">Góc của Hannah</a>
+        <a href="/kiosk.html" class="nav-link">Màn hình Kiosk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:20px">
+    <div class="main-grid">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Bài tập & Việc hàng ngày</h2>
+            <span class="badge badge-ok mono" id="todo-progress">0/0</span>
+          </div>
+          <form id="kid-todo-form" class="inline-form">
+            <input type="text" id="kid-todo-name" class="grow" placeholder="Thêm bài tập / thói quen..." required>
+            <select id="kid-todo-repeat">
+              <option value="daily">Hàng ngày</option>
+              <option value="once">Một lần</option>
+              <option value="weekly">Hàng tuần</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Thêm</button>
+          </form>
+          <div id="kid-todo-list" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Thời khóa biểu</h2>
+          </div>
+          <form id="kid-schedule-form" class="inline-form">
+            <select id="sched-day">
+              <option value="2">Thứ 2</option>
+              <option value="3">Thứ 3</option>
+              <option value="4">Thứ 4</option>
+              <option value="5">Thứ 5</option>
+              <option value="6">Thứ 6</option>
+              <option value="7">Thứ 7</option>
+              <option value="8">Chủ nhật</option>
+            </select>
+            <input type="text" id="sched-subject" class="grow" placeholder="Môn học / Lớp thêm" required>
+            <input type="text" id="sched-time" placeholder="08:00 - 09:30" required style="width:120px">
+            <select id="sched-type">
+              <option value="main">Chính khóa</option>
+              <option value="extra">Học thêm</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Thêm</button>
+          </form>
+          <div id="kid-schedule-list" class="list"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Lịch sinh hoạt cố định (Routine)</h2>
+          </div>
+          <form id="kid-routine-form" class="inline-form">
+            <input type="time" id="routine-time" required>
+            <input type="text" id="routine-activity" class="grow" placeholder="Hoạt động (vd: Đọc sách)" required>
+            <input type="text" id="routine-icon" value="📖" style="width:48px;text-align:center">
+            <button type="submit" class="btn">Thêm</button>
+          </form>
+          <div id="kid-routine-list" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Ghi chú & Mục tiêu</h2>
+          </div>
+          <form id="kid-note-form" class="inline-form">
+            <input type="text" id="kid-note-content" class="grow" placeholder="Ghi chú dán tường..." required>
+            <button type="submit" class="btn">Lưu</button>
+          </form>
+          <div id="kid-note-list" class="list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/kids.js"></script>
+</body>
+</html>

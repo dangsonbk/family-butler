@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Butler — Kiosk Mode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/app.css">
+  <style>
+    body { background: #14181D; color: #F2F4F7; }
+    .kiosk-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px; }
+    .kiosk-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #2A313B; padding-bottom: 18px; margin-bottom: 24px; }
+    .kiosk-clock { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; }
+    .kiosk-date { font-size: 18px; color: #9AA5B4; }
+    .kiosk-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; }
+    .kiosk-card { background: #1C2229; border: 1px solid #2A313B; border-radius: 10px; padding: 22px; }
+    .kiosk-card h2 { margin: 0 0 14px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; color: #9AA5B4; }
+    .kiosk-item { padding: 12px 0; border-bottom: 1px solid #2A313B; font-size: 18px; font-weight: 500; }
+    .kiosk-item:last-child { border-bottom: none; }
+    .kiosk-note { font-size: 18px; line-height: 1.6; color: #D8E0E8; }
+    .kiosk-back { color: #9AA5B4; text-decoration: none; font-size: 13px; border: 1px solid #2A313B; padding: 6px 12px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="kiosk-wrap">
+    <div class="kiosk-top">
+      <div>
+        <div class="kiosk-clock mono" id="kiosk-clock">--:--</div>
+        <div class="kiosk-date" id="kiosk-date">Đang tải...</div>
+      </div>
+      <a href="/" class="kiosk-back">← Về Dashboard</a>
+    </div>
+
+    <div class="kiosk-grid">
+      <div class="kiosk-card">
+        <h2>Việc cần làm hôm nay</h2>
+        <div id="kiosk-tasks">Đang tải...</div>
+      </div>
+      <div class="stack">
+        <div class="kiosk-card">
+          <h2>Góc học tập & Nhắc nhở</h2>
+          <div class="kiosk-item" id="kiosk-homework">Bài tập chưa xong: —</div>
+          <div class="kiosk-item" id="kiosk-lunar">Âm lịch: —</div>
+        </div>
+        <div class="kiosk-card">
+          <h2>Lời nhắn Quản gia AI</h2>
+          <div class="kiosk-note" id="kiosk-ai">Đang tải...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/assets/kiosk.js"></script>
+</body>
+</html>

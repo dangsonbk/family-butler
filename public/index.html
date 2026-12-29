@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Butler — Quản gia gia đình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">FB</div>
+        <span>Family Butler</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/" class="nav-link active">Bảng điều khiển</a>
+        <a href="/kids.html" class="nav-link">Góc của Hannah</a>
+        <a href="/kiosk.html" class="nav-link">Màn hình Kiosk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Việc chưa xong</div>
+        <div class="stat-value mono" id="stat-tasks">—</div>
+        <div class="stat-sub">Nhiệm vụ & nhắc việc</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Số dư tháng này</div>
+        <div class="stat-value mono" id="stat-balance">—</div>
+        <div class="stat-sub" id="stat-inout">Thu — / Chi —</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Âm lịch hôm nay</div>
+        <div class="stat-value" id="stat-lunar">—</div>
+        <div class="stat-sub" id="stat-lunar-alert">Lịch Việt Nam</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Thành viên</div>
+        <div class="stat-value mono" id="stat-members">—</div>
+        <div class="stat-sub">Nhóm gia đình</div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Công việc, Nhắc việc & Kế hoạch</h2>
+            <select id="filter-assignee" aria-label="Lọc theo người">
+              <option value="">Tất cả thành viên</option>
+            </select>
+          </div>
+          <form id="task-form" class="inline-form">
+            <input type="text" id="task-title" class="grow" placeholder="Thêm việc (vd: Đổ rác, Rửa xe, Đi chơi...)" required>
+            <select id="task-type">
+              <option value="task">Việc nhà</option>
+              <option value="reminder">Nhắc việc</option>
+              <option value="note">Ghi chú</option>
+              <option value="trip_plan">Đi chơi</option>
+            </select>
+            <select id="task-assignee"></select>
+            <input type="date" id="task-due">
+            <button type="submit" class="btn btn-primary">Thêm</button>
+          </form>
+          <div id="task-list" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Quản lý Thu / Chi</h2>
+          </div>
+          <form id="tx-form" class="inline-form">
+            <select id="tx-type">
+              <option value="outcome">Chi tiêu</option>
+              <option value="income">Thu nhập</option>
+            </select>
+            <select id="tx-category">
+              <option value="food">Ăn uống / Siêu thị</option>
+              <option value="electric">Tiền điện</option>
+              <option value="water">Tiền nước</option>
+              <option value="education">Học tập</option>
+              <option value="vehicle">Xe cộ</option>
+              <option value="salary">Lương</option>
+              <option value="general">Khác</option>
+            </select>
+            <input type="number" id="tx-amount" placeholder="Số tiền (VND)" required min="1000" step="1000">
+            <input type="text" id="tx-note" class="grow" placeholder="Ghi chú...">
+            <button type="submit" class="btn btn-primary">Ghi</button>
+          </form>
+          <div id="tx-list" class="list"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Quản gia AI (Workers AI Free)</h2>
+            <button id="btn-ai-run" class="btn btn-primary btn-sm">Phân tích ngay</button>
+          </div>
+          <div id="ai-box" class="ai-box">Đang tải nhận xét...</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Thành viên & Nhóm</h2>
+          </div>
+          <form id="user-form" class="inline-form">
+            <input type="text" id="user-name" class="grow" placeholder="Tên thành viên" required>
+            <select id="user-role">
+              <option value="parent">Parents</option>
+              <option value="child">Children</option>
+              <option value="elder">Elders</option>
+              <option value="guest">Guests</option>
+            </select>
+            <input type="text" id="user-avatar" value="👤" style="width:52px;text-align:center">
+            <button type="submit" class="btn">Thêm</button>
+          </form>
+          <div id="user-list" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Module hệ thống</h2>
+          </div>
+          <div id="module-list" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">API cho hệ thống nhúng</h2>
+            <button id="btn-test-embedded" class="btn btn-sm">Test JSON</button>
+          </div>
+          <p class="item-meta" style="margin-top:0">Endpoint siêu nhẹ (KV cache) cho ESP32, E-Ink, Home Assistant:</p>
+          <div class="inline-form" style="margin-bottom:10px">
+            <input type="password" id="embedded-api-key" class="grow" placeholder="Nhập X-API-Key của thiết bị (chỉ lưu local)...">
+          </div>
+          <div class="code-box" id="embedded-preview">GET /api/v1/embedded/today
+Header: X-API-Key: &lt;YOUR_DEVICE_TOKEN&gt;</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/dashboard.js"></script>
+</body>
+</html>
